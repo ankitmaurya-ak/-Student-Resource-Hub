@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPU Student Resource Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-badge">LPU</span>
+        <span>Student Resource Hub</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#notes">Notes &amp; PDFs</a>
+        <a href="#timetable">Timetable &amp; Events</a>
+        <a href="#notices">Notice Board</a>
+        <a href="#contact">Contact / Upload</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Lovely Professional University — Student Resource Hub</h1>
+      <p>
+        Find subject-wise notes, syllabus links, class timetables, campus events,
+        and important notices all in one place.
+      </p>
+      <a href="#notes" class="btn-primary">Browse Notes</a>
+    </div>
+  </section>
+
+  <!-- 1. Subject-wise Notes / PDFs -->
+  <section id="notes" class="section">
+    <div class="container">
+      <h2>Subject-wise Notes &amp; Syllabus</h2>
+      <p class="section-subtitle">Search or filter by semester to find your study material.</p>
+
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="noteSearch"
+          placeholder="Search subject (e.g. Web Development, DBMS, Java)..."
+        />
+        <select id="semesterFilter">
+          <option value="all">All Semesters</option>
+          <option value="Sem 1">Semester 1</option>
+          <option value="Sem 2">Semester 2</option>
+          <option value="Sem 3">Semester 3</option>
+          <option value="Sem 4">Semester 4</option>
+        </select>
+      </div>
+
+      <div class="card-grid" id="notesGrid">
+        <div class="card note-card" data-semester="Sem 3" data-title="web development html css js">
+          <span class="tag">Sem 3</span>
+          <h3>Web Development (INT219)</h3>
+          <p>HTML5, CSS3, JavaScript basics, DOM manipulation &amp; responsive design notes.</p>
+          <div class="card-actions">
+            <a href="#" class="btn-small" onclick="openResource('INT219', 'notes'); return false;">View PDF</a>
+            <a href="#" class="btn-outline" onclick="openResource('INT219', 'syllabus'); return false;">Syllabus</a>
+          </div>
+        </div>
+
+        <div class="card note-card" data-semester="Sem 3" data-title="database management system dbms sql">
+          <span class="tag">Sem 3</span>
+          <h3>Database Management (INT306)</h3>
+          <p>ER diagrams, normalization, SQL queries, joins, and transaction management.</p>
+          <div class="card-actions">
+            <a href="#" class="btn-small" onclick="openResource('INT306', 'notes'); return false;">View PDF</a>
+            <a href="#" class="btn-outline" onclick="openResource('INT306', 'syllabus'); return false;">Syllabus</a>
+          </div>
+        </div>
+
+        <div class="card note-card" data-semester="Sem 2" data-title="data structures algorithms dsa c++">
+          <span class="tag">Sem 2</span>
+          <h3>Data Structures (CSE205)</h3>
+          <p>Arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms.</p>
+          <div class="card-actions">
+            <a href="#" class="btn-small" onclick="openResource('CSE205', 'notes'); return false;">View PDF</a>
+            <a href="#" class="btn-outline" onclick="openResource('CSE205', 'syllabus'); return false;">Syllabus</a>
+          </div>
+        </div>
+
+        <div class="card note-card" data-semester="Sem 4" data-title="java programming oops">
+          <span class="tag">Sem 4</span>
+          <h3>Java Programming (CSE310)</h3>
+          <p>OOP concepts, inheritance, exception handling, collections, and file I/O.</p>
+          <div class="card-actions">
+            <a href="#" class="btn-small" onclick="openResource('CSE310', 'notes'); return false;">View PDF</a>
+            <a href="#" class="btn-outline" onclick="openResource('CSE310', 'syllabus'); return false;">Syllabus</a>
+          </div>
+        </div>
+
+        <div class="card note-card" data-semester="Sem 1" data-title="python programming basics">
+          <span class="tag">Sem 1</span>
+          <h3>Python Programming (INT108)</h3>
+          <p>Variables, loops, functions, lists, dictionaries, and basic problem solving.</p>
+          <div class="card-actions">
+            <a href="#" class="btn-small" onclick="openResource('INT108', 'notes'); return false;">View PDF</a>
+            <a href="#" class="btn-outline" onclick="openResource('INT108', 'syllabus'); return false;">Syllabus</a>
+          </div>
+        </div>
+
+        <div class="card note-card" data-semester="Sem 4" data-title="computer networks cn">
+          <span class="tag">Sem 4</span>
+          <h3>Computer Networks (CSE306)</h3>
+          <p>OSI model, TCP/IP, subnetting, routing protocols, and network security.</p>
+          <div class="card-actions">
+            <a href="#" class="btn-small" onclick="openResource('CSE306', 'notes'); return false;">View PDF</a>
+            <a href="#" class="btn-outline" onclick="openResource('CSE306', 'syllabus'); return false;">Syllabus</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Timetable & Upcoming Campus Events -->
+  <section id="timetable" class="section section-alt">
+    <div class="container">
+      <h2>Timetable &amp; Campus Events</h2>
+      <p class="section-subtitle">Weekly class schedule and upcoming LPU campus activities.</p>
+
+      <div class="two-col">
+        <!-- Timetable -->
+        <div class="box">
+          <h3>Sample Weekly Timetable</h3>
+          <table class="timetable">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>9:00 - 10:00</th>
+                <th>10:00 - 11:00</th>
+                <th>11:15 - 12:15</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mon</td>
+                <td>Web Dev (34-201)</td>
+                <td>DBMS (34-204)</td>
+                <td>Java Lab (38-102)</td>
+              </tr>
+              <tr>
+                <td>Tue</td>
+                <td>DSA (34-105)</td>
+                <td>Web Dev (34-201)</td>
+                <td>Networks (33-302)</td>
+              </tr>
+              <tr>
+                <td>Wed</td>
+                <td>DBMS (34-204)</td>
+                <td>Java (34-108)</td>
+                <td>Mentoring</td>
+              </tr>
+              <tr>
+                <td>Thu</td>
+                <td>Networks (33-302)</td>
+                <td>DSA Lab (38-205)</td>
+                <td>Web Dev Lab (38-101)</td>
+              </tr>
+              <tr>
+                <td>Fri</td>
+                <td>Java (34-108)</td>
+                <td>DSA (34-105)</td>
+                <td>Project Work</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="box">
+          <h3>Upcoming Campus Events</h3>
+          <ul class="event-list">
+            <li>
+              <div class="event-date">15 Jan</div>
+              <div>
+                <strong>Web Dev Hackathon</strong>
+                <p>Block 32 Auditorium • 10:00 AM</p>
+              </div>
+            </li>
+            <li>
+              <div class="event-date">22 Jan</div>
+              <div>
+                <strong>TechFest Project Expo</strong>
+                <p>Unipolis Grounds • 9:30 AM</p>
+              </div>
+            </li>
+            <li>
+              <div class="event-date">05 Feb</div>
+              <div>
+                <strong>Placement Prep Seminar</strong>
+                <p>Shanti Devi Mittal Auditorium • 2:00 PM</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Notice Board -->
+  <section id="notices" class="section">
+    <div class="container">
+      <h2>Notice Board</h2>
+      <p class="section-subtitle">Latest announcements for students.</p>
+
+      <div class="notice-list">
+        <div class="notice-item urgent">
+          <span class="notice-badge">Important</span>
+          <div>
+            <h4>End-Term Practical Exam Schedule Released</h4>
+            <p>Check your respective department notice board or UMS portal for lab timings.</p>
+          </div>
+        </div>
+        <div class="notice-item">
+          <span class="notice-badge">Academic</span>
+          <div>
+            <h4>Summer Internship Report Submission</h4>
+            <p>Students who completed 45-day internships must upload their certificates by 20th Jan.</p>
+          </div>
+        </div>
+        <div class="notice-item">
+          <span class="notice-badge">Library</span>
+          <div>
+            <h4>Central Library Extended Hours</h4>
+            <p>The library will remain open until 11:00 PM during examination weeks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Contact / Upload Request -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <h2>Contact &amp; Upload Request</h2>
+      <p class="section-subtitle">Need notes for a subject or want to share your PDFs? Send a request below.</p>
+
+      <form id="requestForm" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentName">Your Name</label>
+            <input type="text" id="studentName" placeholder="e.g. Ankit Maurya" required />
+          </div>
+          <div class="form-group">
+            <label for="regNo">Registration No.</label>
+            <input type="text" id="regNo" placeholder="e.g. 12304567" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="requestType">Request Type</label>
+            <select id="requestType">
+              <option value="Request Notes">Request Notes / Syllabus</option>
+              <option value="Upload Notes">Upload / Share Notes</option>
+              <option value="Report Issue">Report Broken Link</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="subjectCode">Subject Name / Code</label>
+            <input type="text" id="subjectCode" placeholder="e.g. INT219 - Web Development" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message / Drive Link</label>
+          <textarea id="message" rows="4" placeholder="Write your message or paste a Google Drive link to your notes..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Request</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>LPU Student Resource Hub • Built by Ankit Maurya</p>
+    </div>
+  </footer>
+
+  <!-- Resource Modal (Notes & Syllabus Viewer) -->
+  <div id="resourceModal" class="modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Subject Resource</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-small" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn-outline" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
